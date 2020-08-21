@@ -1,0 +1,1 @@
+The Elite Bionics Framework Protocol ("EBF Protocol") is a protocol of obtaining body part max HP proposed by Vectorial1024. *details yadda yadda*
