@@ -77,4 +77,8 @@ else
 }
 ```
 
+A possibly better implementation of the above sample code using Harmony is written by sumghai, available at their MedPods repo as a reference:
+
+https://github.com/sumghai/MedPod/commit/e9757db261256832eb6561efafa7fd6b654ed3a4
+
 *WIP*
