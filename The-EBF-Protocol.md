@@ -21,11 +21,11 @@ After referencing the DLL in your C# project, refactor your code so that it uses
 ```
 // first case: general max HP
 // this is currently the makeshift endpoint
-float realMaxHealth = EBF.VanillaExtender.GetRawMaxHealth(BodyPartDef def, Pawn pawn)
+float realMaxHealth = EliteBionicsFramework.VanillaExtender.GetRawMaxHealth(BodyPartDef def, Pawn pawn)
 
 // second case: specific max HP
 // this is currently the makeshift endpoint
-float realMaxHealth = EBF.VanillaExtender.GetMaxHealth(BodyPartDef def, Pawn pawn, BodyPartRecord record)
+float realMaxHealth = EliteBionicsFramework.VanillaExtender.GetMaxHealth(BodyPartDef def, Pawn pawn, BodyPartRecord record)
 ```
 
 Depending on your IDE settings, you may read documentation of those methods in your IDE.
@@ -43,7 +43,7 @@ While it is recommended to have some knowledge on how C# reflection works, some 
 float realMaxHealth;
 BodyPartDef def;
 Pawn pawn;
-var makeshiftEndpoint = Type.GetType("EBF.VanillaExtender")?.GetMethod("GetRawMaxHealth");
+var makeshiftEndpoint = Type.GetType("EliteBionicsFramework.VanillaExtender")?.GetMethod("GetRawMaxHealth");
 if (makeshiftEndpoint != null)
 {
     // EBF detected
@@ -64,7 +64,7 @@ float realMaxHealth;
 BodyPartDef def;
 Pawn pawn;
 BodyPartRecord record;
-var makeshiftEndpoint = Type.GetType("EBF.VanillaExtender")?.GetMethod("GetMaxHealth");
+var makeshiftEndpoint = Type.GetType("EliteBionicsFramework.VanillaExtender")?.GetMethod("GetMaxHealth");
 if (makeshiftEndpoint != null)
 {
     // EBF detected
