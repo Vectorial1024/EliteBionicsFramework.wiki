@@ -31,12 +31,12 @@ After referencing the DLL in your C# project, refactor your code so that it uses
 
 ```
 // first case: general max HP
-// this is currently the makeshift endpoint
-float realMaxHealth = EliteBionicsFramework.VanillaExtender.GetRawMaxHealth(BodyPartDef def, Pawn pawn)
+// this is the official endpoint
+float realMaxHealth = EBF.EBFEndpoints.GetMaxHealthUnmodified(BodyPartDef def, Pawn pawn)
 
 // second case: specific max HP
-// this is currently the makeshift endpoint
-float realMaxHealth = EliteBionicsFramework.VanillaExtender.GetMaxHealth(BodyPartDef def, Pawn pawn, BodyPartRecord record)
+// this is the official endpoint
+float realMaxHealth = EBF.EBFEndpoints.GetMaxHealthWithEBF(BodyPartRecord record, Pawn pawn)
 ```
 
 Depending on your IDE settings, you may read documentation of those methods in your IDE.
@@ -49,12 +49,12 @@ While it is recommended to have some knowledge on how C# reflection works, some 
 
 ```
 // first case: general max HP
-// this is currently the makeshift endpoint
+// this is the official endpoint
 // feel free to optimize this by e.g. making a dedicated function, caching the endpoint during mod load, etc.
 float realMaxHealth;
 BodyPartDef def;
 Pawn pawn;
-var makeshiftEndpoint = Type.GetType("EliteBionicsFramework.VanillaExtender")?.GetMethod("GetRawMaxHealth");
+var makeshiftEndpoint = Type.GetType("EBF.EBFEndpoints")?.GetMethod("GetMaxHealthUnmodified");
 if (makeshiftEndpoint != null)
 {
     // EBF detected
@@ -69,17 +69,17 @@ else
 
 ```
 // second case: specific max HP
-// this is currently the makeshift endpoint
+// this is the official endpoint
 // feel free to optimize this by e.g. making a dedicated function, caching the endpoint during mod load, etc.
 float realMaxHealth;
 BodyPartDef def;
 Pawn pawn;
 BodyPartRecord record;
-var makeshiftEndpoint = Type.GetType("EliteBionicsFramework.VanillaExtender")?.GetMethod("GetMaxHealth");
+var makeshiftEndpoint = Type.GetType("EBF.EBFEndpoints")?.GetMethod("GetMaxHealthWithEBF");
 if (makeshiftEndpoint != null)
 {
     // EBF detected
-    realMaxHealth = makeshiftEndpoint.Invoke(null, new Object[] {def, pawn, record});
+    realMaxHealth = makeshiftEndpoint.Invoke(null, new Object[] {record, pawn});
 }
 else
 {
