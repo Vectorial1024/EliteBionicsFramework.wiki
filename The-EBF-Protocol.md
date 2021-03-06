@@ -2,8 +2,6 @@ The Elite Bionics Framework Protocol ("EBF Protocol") is a protocol for letting 
 
 While it is most recommended for C# mods to "connect to" EBF by referencing the EBF DLLs at the birth of the mods themselves, it is still possible to "connect to" EBF later on using C# reflection.
 
-_NOTE: the endpoint to retrieve EBF max HP is currently a makeshift one; that endpoint may become obsolete as I tidy up the EBF codebase and release an official endpoint._
-
 # "Clarification required"
 
 C# Modders may have noticed this phrase in the RimWorld Logs when they load their mod with EBF installed:
